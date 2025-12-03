@@ -37,13 +37,14 @@ You can new tags to the `CrateTag` enum if you want to define additional tags.
 
 # Functions
 
+## GetRandomCrateTag
 ```C#
 public static CrateTag GetRandomCrateTag()
 ```
 Returns a random `CrateTag`.
 
-***
 
+## GetColorFromTag
 ```C#
 public static Color GetColourFromTag(this CrateTag tag)
 ```
