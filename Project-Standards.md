@@ -1,4 +1,3 @@
-# Project Standards
 Here are the standards that we are using to keep our codebase clean and consistent
 ## Naming Conventions
 ### Variables
