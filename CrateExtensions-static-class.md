@@ -14,6 +14,19 @@ public struct CrateRequirement
 ```
 Defines a requirement of crates for a tag. This is used by the `CrateSpawner` to determine how many crates it should spawn for each tag, and the `CrateCollector` to manage its quota.
 
+## ScheduleQuota
+```C#
+[Serializable]
+public struct ScheduleQuota
+{
+    public CrateTag requiredTag;
+    public float requiredScore;
+    [Min(0f)]
+    public float timeLimit;
+}
+```
+Defines a _quota_ (minimum score required from dropping off specific crates within a time limit) that is a part of a greater _schedule_ (set of quotas). Mainly used by `CollectionScheduleObject` and the `CollectorScheduler`.
+
 ## SpawnNode
 ```C#
 [Serializable]
