@@ -5,7 +5,7 @@ Crate collectors use a scheduling system to handle its collection process. To ma
 
 
 # Collection Schedule Objects
-The `CollectionScheduleObject` is a `ScriptableObject`. It can be created in the project window by right click -> Create -> Scriptable Objects -> CollectionScheduleObject. This contains an array of `ScheduleQuota` instances which define the schedule for collection. **Edit these values to define what the players should be collecting, and for how long that the collector will allow for that item to be collected.**
+The `CollectionScheduleObject` is a `ScriptableObject`. It can be created in the project window by right click -> Create -> Scriptable Objects -> CollectionScheduleObject. This contains an array of `ScheduleQuota` instances which define the schedule for collection, and the bonus score mulltiplier for achieving the quota. **Edit these values to define what the players should be collecting, and for how long that the collector will allow for that item to be collected.**
 
 # ScheduleQuota
 A part of `static CrateExtensions`, the `ScheduleQuota` object has three fields to fill in:
