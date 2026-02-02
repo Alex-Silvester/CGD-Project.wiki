@@ -53,6 +53,6 @@ public UnityEvent SchedulerStarted, SchedulerEnded, SchedulerUpdated
 Fires when the scheduler starts, ends, and switches quota, respectively. Note that either `SchedulerUpdated` and `SchedulerEnded` will immediately fire when `SchedulerStarted` fires - `SchedulerUpdated` when the first quota is assigned or `SchedulerEnded` if the provided `CollectionScheduleObject` has no schedule.
 
 ```C#
-public Action<float> OnCollectorUpdate
+public Action<float> OnRunningUpdate
 ```
 Fired on each scheduler update call provided `isRunning == true`, passing the remaining time for the current quota. Events cannot be subscribed to this through the inspector. 
