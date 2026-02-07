@@ -1,4 +1,4 @@
-The Driving Controller is the script that processes the player's input for the forklift.<br><br> 
+The Driving Controller is the script that processes the player's input for the forklift.<br>
 
 The next section looks at the important variables that affect the movement of the forklift and then at what the functions in the script do and a bit about how they do it.
 
