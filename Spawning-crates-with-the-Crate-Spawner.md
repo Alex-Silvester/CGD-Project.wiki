@@ -1,13 +1,19 @@
+The typical setup for the crate spawner should look like this:
+
+<img width="655" height="993" alt="image" src="https://github.com/user-attachments/assets/0f58cee4-a14c-416b-aaa8-e3a3e93a5827" />
+
 # Setup
 
 `cratePrefab` must be a valid `ICollectable` - the given prefab should contain a `CrateObject` script, or any other script which implements `ICollectable`.
 
-`spawnInterval` is the seconds for how long the spawner will wait before attempting to try spawn in crates. It should be greater than 0 (and you shouldn't be able to set it lower than 0 in the inspector).
+`timer` will be the Timer component attached to the crate spawner prefab. This should have its variables already assigned by the CrateCollector.cs script.
 
-`spawnGroups` use the `CrateExtensions.SpawnNode` struct to declare which points on the map (`Transforms`) should spawn a crate with the given `CrateExtensions.CrateTag tag`. **The given `Transform`'s children are used as the spawn points, not _this_ object itself.**
-
-`spawnRequirements` use a `CrateExtensions.CrateRequirement` struct to define how many individual crates it should spawn for its tag.
-
-# How It Will Work
-
-The spawner will try to spawn crates every `spawnInterval` seconds. Each spawn point references the crate it spawned, so the spawner will only spawn at points which have a `null` reference to their spawned crate. All spawns are at random locations - the spawner will shuffle all possible spawn points before trying to spawn - and the spawner will only spawn as many crates tp fulfill its `spawnRequirements`.
+`spawnRequirements` use a `CrateExtensions.CrateRequirement` struct to define what groups of crates will spawn with what values. There is a lot of information to configure for each spawn set:
+* `parentTransform` is a game object's `Transform` whose children are used as the spawn points for _this_ spawn group.
+* `tag` is the `CrateExtensions.CrateTag` to determine which type of crate is spawned. These tags directly map to different colours.
+* `spawnCount` determines how many crates will spawn for this group. As there can be multiple spawn positions, the spawner will randomly distribute crates to these points.
+* `damageBehaviour` describes how the crate will respond when taking impact damage. These include: 
+* `collisionVelocityForCrateDamaage` is how fast the crate must be travelling at impact for it to take damage. Increase this value to make the crate harder to damage.
+* `damageCoefficient` is the damage multiplier when the crate takes damage.
+* `maximumScoreLossValue` and `maximumScoreLossPercentage` describe how much damage the crate can take. 
+Information about crate damage is explained further [here](https://github.com/Alex-Silvester/CGD-Project/wiki/Interactable-Crates#velocity-based-damage).
