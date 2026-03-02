@@ -23,8 +23,10 @@ The following variables are used to modify the crate damage behaviour:
 
 # Additional Notes
 ## Velocity-based Damage
-Crates can take damage based on the velocity of their collisions; damage works by checking the velocity of the crate's impact during an `OnCollisionEnter` event and then reducing the score based on how **high this value is over the minimum value.** To modify this behaviour, adjust the following variables in the InteractableCrate prefab:
+Crates can take damage based on the velocity of their collisions; damage works by checking the velocity of the crate's impact during an `OnCollisionEnter` event and then reducing the score based on how **high this value is over the minimum value.** To modify this behaviour, adjust the following variables which spawn a crate in the `CrateSpawner`:
+
 <img width="649" height="105" alt="image" src="https://github.com/user-attachments/assets/5f55e9ce-b796-4961-a312-0fb4f9d1b6d9" />
+
 * `collisionVelocityForCrateDamage` determines the minimum velocity of the collision for damage to occur. When the collision occurs, any additional speed above this is considered in damage calculations.
 * `damageCoefficient` is a multiplier for how much damage is taken. Damage is calculated by multiplying this value with the additional velocity beyond `collisionVelocityForCrateDamage`.
 * `maximumScoreLossValue` is the maximum amount of damage the crate can take as a flat number. `maximumScoreLossPercentage` the same but represented as a percentage. These can be combined.
