@@ -18,3 +18,18 @@ The typical setup for the crate spawner should look like this:
 * `maximumScoreLossValue` and `maximumScoreLossPercentage` describe how much damage the crate can take. 
 
 Information about crate damage is explained further [here](https://github.com/Alex-Silvester/CGD-Project/wiki/Interactable-Crates#velocity-based-damage).
+
+## Step-By-Step
+
+1. Add elements to the `SpawnRequirements` list. For each new element:
+2. Provide the element with a `ParentTransform`. *The children's `Transform`s of the this object will be where this spawn group will spawn its crates.
+3. Assign a `CrateTag` to this element.
+4. Assign a `SpawnCount`, which will be how many crates are spawned for this specific group. *Note that this must be a number less than or equal to the number of children in the `ParentTransform` object.
+5. Assign a `Score`.
+6. Adjust the damage behaviour statistics; in order these include:
+  a. The minimum velocity the crate has to be travelling to take damage.
+  b. The multiplier of damage the crate takes, *multiplied by the difference in velocity in between fast the crate is going on collision versus the minimum velocity for damage*.
+  c. The maximum value that the score can be reduced by damage, as a flat number.
+  d. The maximum value that the score can be reduced by damage, as a percentage of its maximum score (that is, whatever you put in the `Score` part).
+  e. Note that if you want the crate to be destroyable, set (c) to a number greater than the crate's score, or (d) to 1.
+7. If you want to visualise the positions that crates spawn, at the bottom of the component are 'Editor utilities' that draw boxes at the positions that the crates spawn at. You can customise when they are drawn and how large they are by adjusting those values.
