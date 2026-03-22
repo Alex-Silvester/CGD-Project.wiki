@@ -145,6 +145,7 @@ ParticleEffectLibrary effectLibrary;
 private void PlayCollisionSparks(Vector3 position, Quaternion direction)
 {
     // Get the particle effect from the library and cast it to the relevant type.
+    // The type has fields we need to configure before playing the effect.
     var effect = effectLibrary.Get<ColoredParticleEffect>(ParticleEffectLibrary.CrateCollisionSparks);
 
     // Assign the data on the ColoredParticleEffect class, in this case the colour.
