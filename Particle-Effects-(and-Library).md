@@ -28,10 +28,10 @@ As `ParticleEffect` instances are intended to be a more derived version of this 
 
 ### particleEffects
 ```C#
-[SerializeField, Tooltip("The internal name of a particle effect and the particle effect script attached to the prefab, NOT the prefab itself.")]
-List<Pair> particleEffects;
+[field: SerializeField, Tooltip("The internal name of a particle effect and the particle effect script attached to the prefab, NOT the prefab itself.")]
+public List<Pair> ParticleEffects { get ; private set; }
 ```
-The internal list of the particle effects. This is private.
+The internal list of the particle effects. This can be read by other scripts.
 
 ### Play
 ```C#
