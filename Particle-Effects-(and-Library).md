@@ -1,4 +1,4 @@
-NOTE: I AM WRITING THIS AT THE TIME WHERE THE SYSTEM ISN'T FULLY SOLIDIFIED IM JUST DOING THIS NOW IN CASE I FORGET 
+NOTE: This may be updated with new information that isn't yet pushed onto the other branches as this system is still a WIP.
 
 ---
 
@@ -81,9 +81,9 @@ As this is an abstract class, you cannot create a component from it. Another cla
 
 ### ParticleEffect.ParticleSystem
 ```C#
-public ParticleSystem ParticleSystem { get; private set; }
+public ParticleSystem ParticleSystem { get; protected set; }
 ```
-A reference to the `ParticleSystem` that the effect will play. This is assigned on awake.
+A reference to the `ParticleSystem` that the effect will play. The code above is simplified; the actual component is stored in a private variable which is fetched once this property is first called.
 
 ### AtPosition
 ```C#
