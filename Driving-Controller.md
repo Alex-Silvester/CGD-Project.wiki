@@ -81,3 +81,6 @@ The next section looks at the important variables that affect the movement of th
 </ul>
 </details>
 
+## Adjusting drifting particles
+The logic behind adjusting the drift particles are handled by the `DriftingEffectsController`. This can be found on the forklift prefab under Forklift/Body/Drift Particles. 
+To adjust the particles themselves, edit the "Tyre Emitter" prefab, found under Assets/Project Data/Prefabs/Forklift/Tyre Emitter. There are four game objects which each hold a Particle System component. For more information on how to edit them, see the [Unity documentation on the Particle System component](https://docs.unity3d.com/6000.3/Documentation/Manual/class-ParticleSystem.html).
