@@ -130,6 +130,8 @@ public ParticleEffect WithSound(AudioClip clip, AudioMixerGroup mixer = default,
 ```
 Adds an `AudioSource` component to the sound effect. It is assigned the `clip`, `mixer`, `volume` and `pitch` with it being randomised based on `pitchRandomise`. If the mixer is not supplied, it uses a default mixer based on the static variable `ParticleEffectLibrary.defaultMixer`. As such, you could call this function by only supplying the audio clip you want to play.
 
+You can call apply function as many times as you want.
+
 ### Play
 ```C#
 public virtual void Play()
