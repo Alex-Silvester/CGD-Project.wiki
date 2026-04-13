@@ -33,6 +33,31 @@ public List<Pair> ParticleEffects { get ; private set; }
 ```
 The internal list of the particle effects. This can be read by other scripts.
 
+### libraryAudioMixerGroup
+```C#
+[Tooltip("This library's default audio mixer group which you could use when adding sounds to particle effects, via ParticleEffect.WithSound()")]
+public AudioMixerGroup libraryAudioMixerGroup;
+```
+
+This allows you you to specify an `AudioMixerGroup`, intended for use whenever you want to call `ParticleEffect.WithSound()` from a particle effect that comes from *this* library.
+
+### defaultMixer
+```C#
+public static AudioMixerGroup defaultMixer;
+```
+This is a globally accessible 'variant' of `libraryAudioMixerGroup`. It likewise shares the same intended use case, except not bound to any specific library. Additionally, this is used as the default mixer if `WithSound()` is not called with a mixer.
+
+Note that this gets assigned by the following code:
+```C#
+static readonly List<ParticleEffectLibrary> instances = new();
+private void OnEnable() => instances.Add(this);
+private void OnDisable() => instances.Remove(this);
+
+[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+static void SetMixer() => defaultMixer = (defaultMixer == null) ? instances.First().libraryAudioMixerGroup : defaultMixer;
+```
+**This has no effect how you use the system**; it all purely exists to give this variable an initial value.
+
 ### Play
 ```C#
 public ParticleEffect Play(string effectName, Vector3 position = default, Quaternion rotation = default)
@@ -97,6 +122,13 @@ Effectively a shorthand for manually setting the position of the object's transf
 public ParticleEffect AtRotation(Quaternion rotation)
 ```
 Effectively a shorthand for manually setting the rotation of the object's transform. It will return itself so you can chain these functions together.
+
+
+### WithSound
+```C#
+public ParticleEffect WithSound(AudioClip clip, AudioMixerGroup mixer = default, float volume = 1f, float pitch = 1f, Vector2 pitchRandomise = default)
+```
+Adds an `AudioSource` component to the sound effect. It is assigned the `clip`, `mixer`, `volume` and `pitch` with it being randomised based on `pitchRandomise`. If the mixer is not supplied, it uses a default mixer based on the static variable `ParticleEffectLibrary.defaultMixer`. As such, you could call this function by only supplying the audio clip you want to play.
 
 ### Play
 ```C#
